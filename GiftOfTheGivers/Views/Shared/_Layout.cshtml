@@ -1,0 +1,234 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GiftOfTheGivers</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Google Fonts - Inter (clean & modern) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #2E7D32; /* Main brand green */
+            --green-light: #4CAF50; /* Lighter green for hover */
+            --green-dark: #1B5E20; /* Dark green for depth */
+            --accent-yellow: #FFB300; /* Warm yellow highlights */
+            --text-dark: #212121;
+            --text-muted: #757575;
+            --bg-light: #F9FAFB;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.65rem;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: color 0.25s ease;
+        }
+
+            .nav-link:hover,
+            .nav-link.active {
+                color: var(--primary-green);
+            }
+
+        /* Hero / Banner */
+        .hero {
+            min-height: 85vh;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--green-dark) 100%);
+            color: white;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+            .hero::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+                opacity: 0.18;
+                z-index: 0;
+            }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 4px 16px rgba(0,0,0,0.45);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 3vw, 1.45rem);
+            font-weight: 400;
+            max-width: 760px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.94;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 0.9rem 2.4rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-yellow);
+            color: var(--text-dark);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background-color: #FFCA28;
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(255,179,0,0.35);
+            }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+            .btn-outline:hover {
+                background: white;
+                color: var(--primary-green);
+                transform: translateY(-3px);
+            }
+
+        /* Main Content Area */
+        main {
+            padding: 4rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #1B5E20;
+            color: rgba(255,255,255,0.9);
+            padding: 3.5rem 0 2rem;
+            font-size: 0.95rem;
+        }
+
+            footer a {
+                color: var(--accent-yellow);
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+                footer a:hover {
+                    color: #FFCA28;
+                }
+
+        /* Responsive Adjustments */
+        
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-heart-fill me-2" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z" />
+                    </svg>
+                    Gift of the Givers
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Donations" asp-action="Index">Donate</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Volunteers" asp-action="Index">Volunteer</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="DisasterReports" asp-action="Index">Disaster</a>
+                        </li>
+                        
+                        
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+        <div class="w-100">
+            @RenderBody()
+        </div>
+    
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>© 2026 Gift of the Givers Foundation. All rights reserved.</p>
+            <p>
+                <a href="#">Privacy Policy</a> •
+                <a href="#">Terms of Service</a> •
+                <a href="#">Contact Us</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.f3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

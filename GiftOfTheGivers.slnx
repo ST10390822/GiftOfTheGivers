@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GiftOfTheGivers/GiftOfTheGivers.csproj" />
+  <Project Path="TestProjectWebApp/TestProjectWebApp.csproj" Id="58d2a5bd-1a5e-411a-9b02-5a2b4e36c8a6" />
+</Solution>

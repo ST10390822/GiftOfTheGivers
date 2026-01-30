@@ -1,0 +1,198 @@
+﻿@model GiftOfTheGivers.Models.DisasterReport
+
+@{
+    ViewData["Title"] = "Edit Disaster Report";
+}
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    :root {
+        --primary-green: #2E7D32;
+        --green-light: #4CAF50;
+        --accent-yellow: #FFB300;
+        --text-muted: #6B7280;
+        --bg-light: #F9FAFB;
+        --danger-red: #D32F2F;
+        --white: #FFFFFF;
+    }
+
+    body {
+        background-color: var(--bg-light);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+        color: white;
+        padding: 2.5rem 0;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        margin-bottom: 2.5rem;
+    }
+
+    .edit-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        overflow: hidden;
+        border-left: 6px solid var(--danger-red);
+        transition: transform 0.3s ease;
+    }
+
+        .edit-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .edit-header {
+        background: var(--danger-red);
+        color: white;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .input-group-text {
+        background: #f8f9fa;
+        border-right: none;
+        color: var(--primary-green);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--green-light);
+        box-shadow: 0 0 0 0.25rem rgba(76,175,80,0.25);
+    }
+
+    .btn-save {
+        background: linear-gradient(90deg, var(--primary-green), var(--green-light));
+        border: none;
+        padding: 0.85rem 2.2rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-save:hover {
+            background: linear-gradient(90deg, var(--green-light), var(--primary-green));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(46,125,50,0.3);
+        }
+
+    .btn-back {
+        background: #6c757d;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.8rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .btn-back:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+    .warning-icon {
+        font-size: 2.2rem;
+        color: var(--danger-red);
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2">Edit Disaster Report</h1>
+        <p class="lead opacity-90">Update details of this reported incident</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+            <!-- Edit Card -->
+            <div class="edit-card">
+                <div class="edit-header">
+                    <i class="fas fa-exclamation-triangle warning-icon"></i>
+                    <h3 class="mb-0">Edit Report</h3>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                        <!-- Hidden ID -->
+                        <input type="hidden" asp-for="DisasterId" />
+
+                        <!-- User (Reporter) -->
+                        <div class="mb-4">
+                            <label asp-for="UserId" class="form-label">Reported by</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-user-shield"></i></span>
+                                <select asp-for="UserId" class="form-select" asp-items="ViewBag.UserId">
+                                    <option value="">-- Select Reporter --</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="UserId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="mb-4">
+                            <label asp-for="Title" class="form-label">Disaster / Event Title</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-exclamation-triangle"></i></span>
+                                <input asp-for="Title" class="form-control" placeholder="e.g. Flooding in Alexandra" />
+                            </div>
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-4">
+                            <label asp-for="Location" class="form-label">Location</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                                <input asp-for="Location" class="form-control" placeholder="e.g. Alexandra, Johannesburg" />
+                            </div>
+                            <span asp-validation-for="Location" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="mb-5">
+                            <label asp-for="Date" class="form-label">Date of Incident</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-calendar-day"></i></span>
+                                <input asp-for="Date" class="form-control" type="date" />
+                            </div>
+                            <span asp-validation-for="Date" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-3 flex-wrap justify-content-center">
+                            <button type="submit" class="btn btn-lg btn-save text-white">
+                                <i class="fas fa-save me-2"></i> Save Changes
+                            </button>
+
+                            <a asp-action="Index" class="btn btn-lg btn-back">
+                                <i class="fas fa-arrow-left me-2"></i> Cancel — Go Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

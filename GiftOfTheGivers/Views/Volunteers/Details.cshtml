@@ -1,0 +1,184 @@
+﻿@model GiftOfTheGivers.Models.Volunteer
+
+@{
+    ViewData["Title"] = "Volunteer Details";
+}
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    :root {
+        --primary-green: #2E7D32;
+        --green-light: #4CAF50;
+        --accent-yellow: #FFB300;
+        --text-muted: #6B7280;
+        --bg-light: #F9FAFB;
+        --white: #FFFFFF;
+    }
+
+    body {
+        background-color: var(--bg-light);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+        color: white;
+        padding: 2.5rem 0;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        margin-bottom: 2.5rem;
+    }
+
+    .detail-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .detail-header {
+        background: var(--primary-green);
+        color: white;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .detail-row {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: flex-start;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #444;
+        min-width: 140px;
+        flex: 0 0 140px;
+    }
+
+    .detail-value {
+        flex: 1;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .action-btn {
+        padding: 0.65rem 1.4rem;
+        font-weight: 500;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-edit {
+        background: #0288D1;
+        color: white;
+    }
+
+    .btn-back {
+        background: var(--primary-green);
+        color: white;
+    }
+
+        .btn-edit:hover, .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+    .avatar-placeholder {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--green-light), var(--primary-green));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        font-weight: bold;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2">Volunteer Details</h1>
+        <p class="lead opacity-90">View complete information about this volunteer</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+            <!-- Details Card -->
+            <div class="detail-card">
+                <div class="detail-header">
+                    <i class="fas fa-user-check fa-2x"></i>
+                    <h3 class="mb-0">Volunteer Profile</h3>
+                </div>
+
+                <div class="p-4 p-md-5 text-center">
+
+                    <!-- Avatar -->
+                    <div class="avatar-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <!-- Main Details -->
+                    <div class="detail-row justify-content-center">
+                        <div class="detail-label text-center">Email:</div>
+                        <div class="detail-value text-center fs-5 fw-bold">
+                            @Model.User?.EmailAddress
+                        </div>
+                    </div>
+
+                    <!-- Additional Info (if you add more fields later) -->
+                    <!--
+                    <div class="detail-row">
+                        <div class="detail-label">Joined:</div>
+                        <div class="detail-value">
+                            <i class="fas fa-calendar-check me-2 text-muted"></i>
+                            
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Status:</div>
+                        <div class="detail-value">
+                            <span class="badge bg-success fs-6 px-3 py-2">Active</span>
+                        </div>
+                    </div>
+                    -->
+                    <!-- Action Buttons -->
+                    <div class="mt-5 d-flex gap-3 flex-wrap justify-content-center">
+                        <a asp-action="Edit" asp-route-id="@Model.VolunteerId" class="action-btn btn-edit btn-lg">
+                            <i class="fas fa-edit"></i> Edit Volunteer
+                        </a>
+
+                        <a asp-action="Index" class="action-btn btn-back btn-lg">
+                            <i class="fas fa-arrow-left"></i> Back to Volunteers List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

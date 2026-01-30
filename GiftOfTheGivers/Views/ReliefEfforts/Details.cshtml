@@ -1,0 +1,157 @@
+﻿@model GiftOfTheGivers.Models.ReliefEffort
+
+@{
+    ViewData["Title"] = "Relief Effort Details";
+}
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    :root {
+        --primary-green: #2E7D32;
+        --green-light: #4CAF50;
+        --accent-yellow: #FFB300;
+        --text-muted: #6B7280;
+        --bg-light: #F9FAFB;
+        --white: #FFFFFF;
+    }
+
+    body {
+        background-color: var(--bg-light);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+        color: white;
+        padding: 2.5rem 0;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        margin-bottom: 2.5rem;
+    }
+
+    .detail-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .detail-header {
+        background: var(--primary-green);
+        color: white;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .detail-row {
+        padding: 1.25rem 2rem;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: flex-start;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #444;
+        min-width: 140px;
+        flex: 0 0 140px;
+    }
+
+    .detail-value {
+        flex: 1;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .action-btn {
+        padding: 0.65rem 1.4rem;
+        font-weight: 500;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-edit {
+        background: #0288D1;
+        color: white;
+    }
+
+    .btn-back {
+        background: var(--primary-green);
+        color: white;
+    }
+
+        .btn-edit:hover, .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+</style>
+
+<!-- Page Header -->
+<div class="page-header text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2">Relief Effort Details</h1>
+        <p class="lead opacity-90">View complete information about this relief project</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+
+            <!-- Details Card -->
+            <div class="detail-card">
+                <div class="detail-header">
+                    <i class="fas fa-hands-helping fa-2x"></i>
+                    <h3 class="mb-0">@Model.Title</h3>
+                </div>
+
+                <div class="p-4 p-md-5">
+
+                    <div class="detail-row">
+                        <div class="detail-label">Related Disaster:</div>
+                        <div class="detail-value">
+                            <i class="fas fa-exclamation-triangle me-2 text-muted"></i>
+                            @Model.DisasterReport?.Location ?? "No disaster linked"
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Planned Date:</div>
+                        <div class="detail-value">
+                            <i class="fas fa-calendar-alt me-2 text-muted"></i>
+                            @Model.Date.ToString("dd MMMM yyyy")
+                        </div>
+                    </div>
+
+                   
+
+                    <!-- Action Buttons -->
+                    <div class="mt-5 d-flex gap-3 flex-wrap justify-content-center">
+                        <a asp-action="Edit" asp-route-id="@Model.ReliefId" class="action-btn btn-edit btn-lg">
+                            <i class="fas fa-edit"></i> Edit Relief Effort
+                        </a>
+
+                        <a asp-action="Index" class="action-btn btn-back btn-lg">
+                            <i class="fas fa-arrow-left"></i> Back to Relief Efforts List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

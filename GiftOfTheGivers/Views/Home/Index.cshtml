@@ -1,0 +1,139 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Gift of the Givers Foundation</h1>
+        <p class="hero-subtitle">
+            Gift of the Givers is the largest disaster relief organisation of African origin on the African continent.
+        </p>
+        <div class="hero-buttons">
+            <a asp-action="Index" asp-controller="Donations" class="btn-hero btn-primary">Donate Now</a>
+            <a asp-action="Index" asp-controller="Volunteers" class="btn-hero btn-outline">Become a Volunteer</a>
+        </div>
+    </div>
+</section>
+<div class="text-center">
+    <div class="container">
+        
+
+        <div class="row mt-5">
+            <div class="col">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title display-6">40+</h5>
+                        <h6>Countries Reached</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title display-6">80 000+</h5>
+                        <h6>Families Helped</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title display-6">20+</h5>
+                        <h6>Years of Experience</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title display-6">60 000+</h5>
+                        <h6>Successful Projects</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div class="container">
+        <div class="row align-self-start mt-5">
+            <div class="col ">
+                <h4 class="text-success display-4">Our Services</h4>
+            </div>
+        </div>
+        <div class="row mt-3 align-items-center">
+            <div class="col align-self-end">
+                <div class="card">
+                    <a href="#">
+                        <img src="/images/pexels-julia-m-cameron-6994982.jpg" class="card-img-top img-fluid" alt="Medical Aid">
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title">Donations</h5>
+                        <p class="card-text">Make a difference with us today by a generous donation</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col align-self-end">
+                <div class="card">
+                    <a href="#">
+                        <img src="/images/pexels-cottonbro-6590920.jpg" class="card-img-top img-fluid" alt="Medical Aid">
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title">Relief Projects</h5>
+                        <p class="card-text">Join our relief projects today by filling in the easy online form</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col align-self-end">
+                
+                <div class="card">
+                    <a href="#">
+                        <img src="/images/pexels-miguel-caireta-serra-2149601146-31584581.jpg" class="card-img-top img-fluid" alt="Medical Aid">
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title">Report a Disaster</h5>
+                        <p class="card-text">Is there an emergency in your area. Report it by filling in the online form.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row align-self-start mt-5">
+            <div class="col mb-5">
+                <h4 class="text-success display-4">Gallery</h4>
+            </div>
+        </div>
+        <div class="row align-self-center">
+            <div class="col-12">
+                <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="/images/carassel1.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="/images/carassel2.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="/images/carassel3.jpg" class="d-block w-100" alt="...">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>

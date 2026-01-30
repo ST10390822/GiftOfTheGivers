@@ -1,0 +1,238 @@
+﻿@model IEnumerable<GiftOfTheGivers.Models.Donation>
+
+@{
+    ViewData["Title"] = "Donations Dashboard";
+}
+
+<!-- Custom Styles -->
+<style>
+    :root {
+        --primary-green: #2E7D32;
+        --green-light: #4CAF50;
+        --accent-yellow: #FFB300;
+        --text-muted: #6B7280;
+        --bg-light: #F9FAFB;
+    }
+
+    body {
+        background-color: var(--bg-light);
+    }
+
+    .dashboard-header {
+        background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+        color: white;
+        padding: 2.5rem 0;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(46,125,50,0.18);
+        }
+
+    .stat-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .stat-value {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--primary-green);
+    }
+
+    .stat-label {
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    .table-responsive {
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .table thead th {
+        background: var(--primary-green);
+        color: white;
+        font-weight: 600;
+        border: none;
+    }
+
+    .table tbody tr {
+        transition: background 0.2s ease;
+    }
+
+        .table tbody tr:hover {
+            background: rgba(46,125,50,0.05);
+        }
+
+    .action-btn {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-edit {
+        background: #0288D1;
+        color: white;
+    }
+
+    .btn-details {
+        background: #FFB300;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #D32F2F;
+        color: white;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+</style>
+
+<!-- Header -->
+<div class="dashboard-header text-center mb-5">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2">Donations Dashboard</h1>
+        <p class="lead opacity-75">Track and manage all incoming donations in real-time</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card text-center">
+                <div class="stat-icon mx-auto bg-success text-white">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div class="stat-value">@Model.Count()</div>
+                <div class="stat-label">Total Donations</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card text-center">
+                <div class="stat-icon mx-auto bg-warning text-white">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div class="stat-value">
+                    @Model.Sum(d => d.Amount).ToString("N0")
+                </div>
+                <div class="stat-label">Total Amount (R)</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card text-center">
+                <div class="stat-icon mx-auto bg-info text-white">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-value">@Model.Select(d => d.UserId).Distinct().Count()</div>
+                <div class="stat-label">Unique Donors</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card text-center">
+                <div class="stat-icon mx-auto bg-primary text-white">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-value">
+                    @Model.OrderByDescending(d => d.Date).FirstOrDefault()?.Date.ToString("dd MMM yyyy")
+                </div>
+                <div class="stat-label">Latest Donation</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions & Create Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h4 fw-bold mb-0">Recent Donations</h2>
+        <a asp-action="Create" class="btn btn-success btn-lg shadow">
+            <i class="fas fa-plus me-2"></i> New Donation
+        </a>
+    </div>
+
+    <!-- Donations Table -->
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount (R)</th>
+                        <th>Type</th>
+                        <th>Donor</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <i class="far fa-calendar-alt me-2 text-muted"></i>
+                                @item.Date.ToString("dd MM yyyy")
+                            </td>
+                            <td>
+                                <strong>@item.Amount.ToString("N2")</strong>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">@item.Type</span>
+                            </td>
+                            <td>
+                                <i class="far fa-user me-2 text-muted"></i>
+                                @item.User?.EmailAddress
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@item.DonationId" class="action-btn btn-edit me-1">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.DonationId" class="action-btn btn-details me-1">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.DonationId" class="action-btn btn-delete">
+                                    <i class="fas fa-trash-alt"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-5">
+            <i class="fas fa-info-circle fa-3x mb-3"></i>
+            <h4>No donations found yet.</h4>
+            <p class="text-muted">Start by adding a new donation.</p>
+            <a asp-action="Create" class="btn btn-success mt-3">
+                <i class="fas fa-plus me-2"></i> Create First Donation
+            </a>
+        </div>
+    }
+</div>
+
+<!-- Font Awesome CDN (for icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />

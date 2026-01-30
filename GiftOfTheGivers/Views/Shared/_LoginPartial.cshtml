@@ -1,0 +1,86 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!-- Make sure Font Awesome is included in your layout -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    .nav-auth {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+    }
+
+        .nav-auth .nav-link {
+            color: #2E7D32 !important; /* primary green */
+            font-weight: 500;
+            padding: 0.6rem 1.1rem !important;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+            .nav-auth .nav-link:hover {
+                background: rgba(46, 125, 50, 0.08);
+                color: #FFB300 !important; /* yellow accent on hover */
+                transform: translateY(-1px);
+            }
+
+        .nav-auth .btn-logout {
+            color: #D32F2F !important; /* red for logout */
+            font-weight: 600;
+        }
+
+            .nav-auth .btn-logout:hover {
+                background: rgba(211, 47, 47, 0.08);
+                color: #B71C1C !important;
+            }
+
+    .user-welcome {
+        font-weight: 600;
+        color: #2E7D32;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+
+</style>
+
+<ul class="navbar-nav nav-auth ms-auto">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item user-welcome">
+            <i class="fas fa-user-circle fa-lg"></i>
+            <span>@User.Identity?.Name</span>
+        </li>
+
+        <li class="nav-item">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="nav-link btn btn-link btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">
+                <i class="fas fa-user-plus"></i>
+                Register
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">
+                <i class="fas fa-sign-in-alt"></i>
+                Login
+            </a>
+        </li>
+    }
+</ul>

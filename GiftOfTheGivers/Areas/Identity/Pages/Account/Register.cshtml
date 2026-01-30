@@ -1,0 +1,197 @@
+﻿@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    :root {
+        --primary-green: #2E7D32;
+        --green-light: #4CAF50;
+        --accent-yellow: #FFB300;
+        --text-muted: #6B7280;
+        --bg-light: #F9FAFB;
+        --white: #FFFFFF;
+    }
+
+    body {
+        background-color: var(--bg-light);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .register-header {
+        min-height: 40vh;
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--green-light) 100%);
+        color: white;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+
+        .register-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            opacity: 0.12;
+            z-index: 0;
+        }
+
+    .register-content {
+        position: relative;
+        z-index: 1;
+        max-width: 500px;
+    }
+
+    .register-title {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        text-shadow: 0 3px 12px rgba(0,0,0,0.4);
+    }
+
+    .register-subtitle {
+        font-size: 1.15rem;
+        opacity: 0.92;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        margin-top: -80px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+        .register-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .form-floating > label {
+        color: var(--text-muted);
+    }
+
+    .form-control:focus {
+        border-color: var(--green-light);
+        box-shadow: 0 0 0 0.25rem rgba(76,175,80,0.25);
+    }
+
+    .btn-register {
+        background: linear-gradient(90deg, var(--primary-green), var(--green-light));
+        border: none;
+        font-weight: 600;
+        padding: 0.75rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-register:hover {
+            background: linear-gradient(90deg, var(--green-light), var(--primary-green));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46,125,50,0.3);
+        }
+
+    .external-register-btn {
+        border: 1px solid #dee2e6;
+        transition: all 0.25s ease;
+    }
+
+        .external-register-btn:hover {
+            background: #f8f9fa;
+            transform: translateY(-1px);
+        }
+
+    .link-yellow {
+        color: var(--accent-yellow);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .link-yellow:hover {
+            color: #FFCA28;
+            text-decoration: underline;
+        }
+
+    .divider {
+        height: 1px;
+        background: linear-gradient(to right, transparent, #dee2e6, transparent);
+        margin: 2rem 0;
+    }
+</style>
+
+<!-- Header / Hero -->
+<div class="register-header">
+    <div class="register-content">
+        <h1 class="register-title">Join Our Mission</h1>
+        <p class="register-subtitle">Create an account to donate, volunteer, or report disasters</p>
+    </div>
+</div>
+
+<div class="container" style="max-width: 480px; margin-top: -60px;">
+
+    <div class="register-card p-4 p-md-5">
+
+        <!-- Local Registration Form -->
+        <section>
+            <h3 class="text-center mb-4 fw-bold">Create Account</h3>
+            <hr class="divider" />
+
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-4" role="alert"></div>
+
+                <!-- Email -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    <label asp-for="Input.Email" class="form-label">Email address</label>
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.Password" class="form-label">Password</label>
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.ConfirmPassword" class="form-label">Confirm Password</label>
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <!-- Register Button -->
+                <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-register text-white">
+                    <i class="fas fa-user-plus me-2"></i> Create Account
+                </button>
+            </form>
+        </section>
+
+        <!-- Divider -->
+        <div class="divider my-5"></div>
+
+        <!-- External Registration -->
+        
+    </div>
+
+    <!-- Back to Login -->
+    <div class="text-center mt-5">
+        <p class="text-muted">
+            Already have an account?
+            <a asp-page="./Login" class="link-yellow fw-bold">
+                Sign in here
+            </a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

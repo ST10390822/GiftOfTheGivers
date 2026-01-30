@@ -1,0 +1,176 @@
+﻿@model GiftOfTheGivers.Models.Donation
+
+@{
+    ViewData["Title"] = "Create Donation";
+}
+
+<style>
+    :root {
+        --primary-green: #2E7D32;
+        --green-light: #4CAF50;
+        --accent-yellow: #FFB300;
+        --text-muted: #6B7280;
+        --bg-light: #F9FAFB;
+    }
+
+    body {
+        background-color: var(--bg-light);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+        color: white;
+        padding: 2.5rem 0;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        margin-bottom: 2.5rem;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        overflow: hidden;
+        transition: transform 0.25s ease;
+    }
+
+        .form-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .form-header {
+        background: var(--primary-green);
+        color: white;
+        padding: 1.5rem;
+        border-bottom: 4px solid var(--accent-yellow);
+    }
+
+    .input-group-text {
+        background: #f8f9fa;
+        border-right: none;
+    }
+
+    .form-control:focus {
+        border-color: var(--green-light);
+        box-shadow: 0 0 0 0.25rem rgba(76,175,80,0.25);
+    }
+
+    .btn-submit {
+        background: linear-gradient(90deg, var(--primary-green), var(--green-light));
+        border: none;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-submit:hover {
+            background: linear-gradient(90deg, var(--green-light), var(--primary-green));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46,125,50,0.3);
+        }
+
+    .back-link {
+        color: var(--primary-green);
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+        .back-link:hover {
+            color: var(--accent-yellow);
+            text-decoration: underline;
+        }
+</style>
+
+<!-- Page Header -->
+<div class="page-header text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2">New Donation</h1>
+        <p class="lead opacity-90">Record a new donation to support our mission</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+            <!-- Form Card -->
+            <div class="form-card">
+                <div class="form-header">
+                    <h3 class="mb-0">Create Donation</h3>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                        <!-- User Selection -->
+                        <div class="mb-4">
+                            <label asp-for="UserId" class="form-label fw-semibold">Donor</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <select asp-for="UserId" class="form-select" asp-items="ViewBag.UserId">
+                                    <option value="">-- Select Donor --</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="UserId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="mb-4">
+                            <label asp-for="Date" class="form-label fw-semibold">Donation Date</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                                <input asp-for="Date" class="form-control" type="date" />
+                            </div>
+                            <span asp-validation-for="Date" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="mb-4">
+                            <label asp-for="Amount" class="form-label fw-semibold">Amount (R)</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text">R</span>
+                                <input asp-for="Amount" class="form-control" type="number" step="0.01" min="1" />
+                            </div>
+                            <span asp-validation-for="Amount" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Type -->
+                        <div class="mb-5">
+                            <label asp-for="Type" class="form-label fw-semibold">Donation Type</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-donate"></i></span>
+                                <input asp-for="Type" class="form-control" placeholder="e.g. Cash, Food, Clothes" />
+                            </div>
+                            <span asp-validation-for="Type" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-lg btn-submit">
+                                <i class="fas fa-save me-2"></i> Save Donation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Back Link -->
+            <div class="text-center mt-4">
+                <a asp-action="Index" class="back-link">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Donation List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

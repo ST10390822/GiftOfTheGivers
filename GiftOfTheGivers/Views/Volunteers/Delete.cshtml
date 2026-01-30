@@ -1,0 +1,167 @@
+﻿@model GiftOfTheGivers.Models.Volunteer
+
+@{
+    ViewData["Title"] = "Delete Volunteer";
+}
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    :root {
+        --primary-green: #2E7D32;
+        --green-light: #4CAF50;
+        --accent-yellow: #FFB300;
+        --text-muted: #6B7280;
+        --bg-light: #F9FAFB;
+        --danger-red: #D32F2F;
+        --danger-dark: #B71C1C;
+        --white: #FFFFFF;
+    }
+
+    body {
+        background-color: var(--bg-light);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--danger-red), var(--danger-dark));
+        color: white;
+        padding: 2.5rem 0;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        margin-bottom: 2.5rem;
+    }
+
+    .delete-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        overflow: hidden;
+        border-left: 6px solid var(--danger-red);
+        transition: transform 0.3s ease;
+    }
+
+        .delete-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .delete-header {
+        background: var(--danger-red);
+        color: white;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .detail-row {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: flex-start;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #444;
+        min-width: 140px;
+        flex: 0 0 140px;
+    }
+
+    .detail-value {
+        flex: 1;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .btn-delete {
+        background: linear-gradient(90deg, var(--danger-red), #e53935);
+        border: none;
+        padding: 0.85rem 2.2rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-delete:hover {
+            background: linear-gradient(90deg, #e53935, var(--danger-red));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(211,47,47,0.3);
+        }
+
+    .btn-back {
+        background: var(--primary-green);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.8rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .btn-back:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+        }
+
+    .warning-icon {
+        font-size: 2.5rem;
+        color: var(--danger-red);
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2">Delete Volunteer</h1>
+        <p class="lead opacity-90">Confirm deletion — this action cannot be undone</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+            <!-- Delete Confirmation Card -->
+            <div class="delete-card">
+                <div class="delete-header">
+                    <i class="fas fa-exclamation-triangle warning-icon"></i>
+                    <h3 class="mb-0">Confirm Deletion</h3>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <div class="mb-4">
+                        <p class="text-muted fw-medium">
+                            You are about to permanently remove the following volunteer record:
+                        </p>
+                    </div>
+
+                    <!-- Volunteer Details -->
+                    <div class="detail-row">
+                        <div class="detail-label">Volunteer Email:</div>
+                        <div class="detail-value">
+                            <i class="fas fa-envelope me-2 text-muted"></i>
+                            @Model.User?.EmailAddress
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-5 d-flex gap-3 flex-wrap justify-content-center">
+                        <form asp-action="Delete" method="post">
+                            <input type="hidden" asp-for="VolunteerId" />
+                            <button type="submit" class="btn btn-lg btn-delete text-white">
+                                <i class="fas fa-trash-alt me-2"></i> Yes, Delete Permanently
+                            </button>
+                        </form>
+
+                        <a asp-action="Index" class="btn btn-lg btn-back">
+                            <i class="fas fa-arrow-left me-2"></i> Cancel — Go Back
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,168 @@
+﻿@model GiftOfTheGivers.Models.Volunteer
+
+@{
+    ViewData["Title"] = "Create Volunteer";
+}
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    :root {
+        --primary-green: #2E7D32;
+        --green-light: #4CAF50;
+        --accent-yellow: #FFB300;
+        --text-muted: #6B7280;
+        --bg-light: #F9FAFB;
+        --white: #FFFFFF;
+    }
+
+    body {
+        background-color: var(--bg-light);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+        color: white;
+        padding: 2.5rem 0;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        margin-bottom: 2.5rem;
+    }
+
+    .create-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+        .create-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .create-header {
+        background: var(--primary-green);
+        color: white;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .input-group-text {
+        background: #f8f9fa;
+        border-right: none;
+        color: var(--primary-green);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--green-light);
+        box-shadow: 0 0 0 0.25rem rgba(76,175,80,0.25);
+    }
+
+    .btn-create {
+        background: linear-gradient(90deg, var(--primary-green), var(--green-light));
+        border: none;
+        padding: 0.85rem 2.2rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-create:hover {
+            background: linear-gradient(90deg, var(--green-light), var(--primary-green));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(46,125,50,0.3);
+        }
+
+    .btn-back {
+        background: #6c757d;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.8rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .btn-back:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .helper-text {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2">Register New Volunteer</h1>
+        <p class="lead opacity-90">Add a new volunteer to the team</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+            <!-- Create Card -->
+            <div class="create-card">
+                <div class="create-header">
+                    <i class="fas fa-user-plus fa-2x"></i>
+                    <h3 class="mb-0">New Volunteer</h3>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                        <!-- User (Volunteer Account) -->
+                        <div class="mb-5">
+                            <label asp-for="UserId" class="form-label">Select User Account</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <select asp-for="UserId" class="form-select" asp-items="ViewBag.UserId">
+                                    <option value="">-- Choose a registered user --</option>
+                                </select>
+                            </div>
+                            <div class="helper-text">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Only registered users can be assigned as volunteers
+                            </div>
+                            <span asp-validation-for="UserId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Submit / Actions -->
+                        <div class="d-flex gap-3 flex-wrap justify-content-center mt-5">
+                            <button type="submit" class="btn btn-lg btn-create text-white">
+                                <i class="fas fa-user-plus me-2"></i> Create Volunteer
+                            </button>
+
+                            <a asp-action="Index" class="btn btn-lg btn-back">
+                                <i class="fas fa-arrow-left me-2"></i> Cancel — Go Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
